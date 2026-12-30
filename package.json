@@ -1,0 +1,53 @@
+{
+  "name": "@nulvey/mcp",
+  "version": "2.1.1",
+  "description": "Model Context Protocol (MCP) stdio server for Nulvey — send emails with <secret> one-time burn vaults, inspect domains, webhooks, logs, suppressions, and templates from Claude Code, Cursor, Codex, and Antigravity.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "nulvey-mcp": "bin/nulvey-mcp.mjs"
+  },
+  "exports": {
+    ".": {
+      "import": "./bin/nulvey-mcp.mjs"
+    }
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/mcp-cli.test.mjs",
+    "list-tools": "node bin/nulvey-mcp.mjs --list-tools",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node18 --format=esm --packages=external --banner:js=\"#!/usr/bin/env node\" --outfile=bin/nulvey-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "nulvey",
+    "mcp",
+    "model-context-protocol",
+    "email",
+    "transactional-email",
+    "claude",
+    "cursor",
+    "ai-agents",
+    "zero-retention"
+  ],
+  "homepage": "https://nulvey.nexatools.in/docs/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nulvey/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nulvey/mcp/issues"
+  }
+}
